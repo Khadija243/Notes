@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo">
+      <span aria-hidden="true"></span>
+      Notes
+    </div>
+    <button class="new-btn" onclick="App.newNote()">+ New note</button>
+  </header>
+
+  <!-- ── Main layout ── -->
+  <div class="main">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="search-wrap">
+          <svg
+            width="14" height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="search"
+            placeholder="Search notes…"
+            oninput="App.search(this.value)"
+          />
+        </div>
+      </div>
+      <div class="notes-list" id="notes-list"></div>
+    </aside>
+
+    <!-- Editor -->
+    <section class="editor">
+
+      <!-- Toolbar (hidden until a note is selected) -->
+      <div class="editor-toolbar" id="toolbar" style="display:none;">
+        <span class="toolbar-left" id="saved-label"></span>
+        <div class="toolbar-right">
+          <button class="tb-btn del"  onclick="App.confirmDelete()">Delete</button>
+          <button class="tb-btn save" onclick="App.save()">Save</button>
+        </div>
+      </div>
+
+      <!-- Editor body -->
+      <div class="editor-inner" id="editor-inner">
+
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-state-icon">
+            <svg
+              width="22" height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <p>No note selected</p>
+        </div>
+
+        <!-- Note fields -->
+        <div id="editor-fields" style="display:none; flex-direction:column; flex:1;">
+          <input type="text" id="note-title" placeholder="Untitled note" />
+          <div class="title-underline" id="title-underline"></div>
+          <textarea id="note-body" placeholder="Write something…"></textarea>
+        </div>
+
+      </div>
+
+      <!-- Status bar -->
+      <div class="statusbar">
+        <span id="status-words">—</span>
+        <span id="status-date">—</span>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- ── Delete confirmation modal ── -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3>Delete this note?</h3>
+      <p>Once deleted, this note cannot be recovered.</p>
+      <div class="modal-actions">
+        <button class="tb-btn"     onclick="App.closeModal()">Cancel</button>
+        <button class="tb-btn del" onclick="App.deleteNote()">Yes, delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast notification ── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- App logic (loaded last so DOM is ready) -->
+  <script src="app.js"></script>
+
+</body>
+</html>
